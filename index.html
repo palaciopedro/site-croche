@@ -53,14 +53,10 @@
   }
   .nav{
     display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:12px; padding-bottom:18px;
+    flex-wrap:wrap; gap:12px; padding-bottom:14px;
   }
-  .logo{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
-    color:var(--ink); text-decoration:none;
-  }
-  .logo svg{ width:34px; height:34px; }
+  .logo{ display:inline-block; text-decoration:none; line-height:0; }
+  .logo img{ height:56px; width:auto; }
   .nav-links{ display:flex; gap:22px; flex-wrap:wrap; }
   .nav-links a{
     color:var(--ink-soft); text-decoration:none; font-weight:600; font-size:.95rem;
@@ -71,8 +67,13 @@
 
   .hero{
     text-align:center;
-    padding:44px 0 56px;
+    padding:36px 0 56px;
     position:relative;
+  }
+  .hero-logo{
+    margin:0 auto 22px;
+    width:min(340px, 72vw);
+    filter:drop-shadow(0 4px 10px rgba(90,58,30,.12));
   }
   .hero .eyebrow{
     display:inline-block;
@@ -159,6 +160,7 @@
     transition:transform .2s ease, box-shadow .2s ease;
   }
   .card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(90,58,30,.16); }
+  .card:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
   .card-img{
     aspect-ratio:4/3;
     background:var(--bg-soft);
@@ -213,7 +215,16 @@
     text-align:center;
   }
   footer .stitch-row{ opacity:.3; margin-bottom:28px; }
-  footer .logo{ color:#F3ECE3; justify-content:center; margin-bottom:10px; font-size:1.25rem; }
+  .footer-logo-card{
+    background:var(--bg);
+    border-radius:var(--radius);
+    padding:18px 26px;
+    display:inline-block;
+    margin-bottom:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+    border:1.5px dashed rgba(213,140,154,.6);
+  }
+  .footer-logo-card img{ height:150px; width:auto; }
   footer .city{ opacity:.85; margin-bottom:22px; }
   .socials{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
   .socials a{
@@ -262,13 +273,16 @@
 
   @media (max-width:600px){
     body{ font-size:16px; }
+    .logo img{ height:44px; }
     .nav{ justify-content:center; text-align:center; }
     .nav-links{ justify-content:center; gap:16px; }
-    .hero{ padding:32px 0 44px; }
+    .hero{ padding:28px 0 44px; }
+    .hero-logo{ width:min(280px, 70vw); }
     section{ padding:44px 0; }
     .wa-float span{ display:none; } /* só o ícone no celular */
     .wa-float{ padding:16px; }
     footer{ padding-bottom:100px; }
+    .footer-logo-card img{ height:120px; }
   }
 </style>
 </head>
@@ -278,14 +292,8 @@
 <header>
   <div class="container">
     <nav class="nav" aria-label="Navegação principal">
-      <a class="logo" href="#inicio">
-        <!-- agulha de crochê -->
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M8 32 C8 32 20 18 30 8" stroke="#5A3A1E" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M30 8 c3-3 7-1 6 3 c-1 3-5 4-7 1" stroke="#D58C9A" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="11" cy="29" r="2" fill="#D58C9A"/>
-        </svg>
-        Lourdes Palacio
+      <a class="logo" href="#inicio" aria-label="Lourdes Palacio Artesanatos — início">
+        <img src="logos-lp/horizontal-logo.png" alt="Lourdes Palacio — Crochê feito à mão">
       </a>
       <div class="nav-links">
         <a href="#sobre">Sobre</a>
@@ -297,8 +305,9 @@
     <div class="stitch-row" aria-hidden="true"></div>
 
     <div class="hero" id="inicio">
+      <img class="hero-logo" src="logos-lp/vertical-logo.png" alt="Lourdes Palacio Artesanatos">
       <span class="eyebrow">Crochê artesanal · Apucarana, PR</span>
-      <h1>Peças feitas à mão,<br>com <em>carinho e tradição</em> 🪡✨</h1>
+      <h1>Peças feitas à mão,<br>com <em>carinho e tradição</em> ✨</h1>
       <p>Cada ponto é pensado para encantar. Caminhos de mesa, roupinhas de bebê, tapetes e muito mais — crochê de verdade, direto do coração para a sua casa.</p>
       <div class="hero-actions">
         <a class="btn wa-link" href="#" target="_blank" rel="noopener">
@@ -332,7 +341,7 @@
 
     <div class="grid">
 
-      <article class="card reveal">
+      <article class="card reveal" data-product="Caminho de mesa">
         <div class="card-img" data-ph="Caminho de mesa">
           <!-- substitua por: <img src="fotos/caminho-de-mesa.jpg" alt="Caminho de mesa de crochê"> -->
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -348,7 +357,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-product="Roupinha de bebê">
         <div class="card-img" data-ph="Roupinha de bebê">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="22" r="10" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
@@ -362,7 +371,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-product="Guardanapo">
         <div class="card-img" data-ph="Guardanapo">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect x="18" y="12" width="28" height="40" rx="2" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
@@ -376,7 +385,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-product="Tapete">
         <div class="card-img" data-ph="Tapete">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <ellipse cx="32" cy="32" rx="22" ry="14" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
@@ -390,7 +399,7 @@
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-product="Bico de toalha">
         <div class="card-img" data-ph="Bico de toalha">
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M12 20h40v10c-5 6-10-6-15 0s-10-6-15 0-10-6-10 0V20z" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4" transform="translate(0,6)"/>
@@ -445,14 +454,9 @@
 <footer>
   <div class="stitch-row" aria-hidden="true"></div>
   <div class="container">
-    <a class="logo" href="#inicio">
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M8 32 C8 32 20 18 30 8" stroke="#F3ECE3" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M30 8 c3-3 7-1 6 3 c-1 3-5 4-7 1" stroke="#D58C9A" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="11" cy="29" r="2" fill="#D58C9A"/>
-      </svg>
-      Lourdes Palacio Artesanatos
-    </a>
+    <div class="footer-logo-card">
+      <img src="logos-lp/vertical-logo.png" alt="Lourdes Palacio Artesanatos">
+    </div>
     <p class="city">Apucarana, Paraná</p>
     <div class="socials">
       <a href="https://instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" rel="noopener">
@@ -483,7 +487,7 @@
   function waUrl(message){
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
   }
-  var DEFAULT_MSG = 'Olá, Lourdes! Vi seu site e quero fazer um pedido. 🪡';
+  var DEFAULT_MSG = 'Olá, Lourdes! Vi seu site e quero fazer um pedido.';
 
   document.querySelectorAll('.wa-link').forEach(function(a){
     a.href = waUrl(DEFAULT_MSG);
@@ -491,14 +495,14 @@
 
   /* Cada card de produto abre o WhatsApp com mensagem personalizada */
   var products = {
-    'Caminho de mesa'  : 'Olá, Lourdes! Gostaria de encomendar um caminho de mesa de crochê. 🪡',
-    'Roupinha de bebê' : 'Olá, Lourdes! Gostaria de encomendar roupinhas de bebê de crochê. 🧶',
-    'Guardanapo'       : 'Olá, Lourdes! Gostaria de encomendar guardanapos com bico de crochê. ✨',
-    'Tapete'           : 'Olá, Lourdes! Gostaria de encomendar um tapete de crochê. 🏡',
-    'Bico de toalha'   : 'Olá, Lourdes! Gostaria de encomendar bicos de crochê para toalhas. 🌸'
+    'Caminho de mesa'  : 'Olá, Lourdes! Gostaria de encomendar um caminho de mesa de crochê.',
+    'Roupinha de bebê' : 'Olá, Lourdes! Gostaria de encomendar roupinhas de bebê de crochê.',
+    'Guardanapo'       : 'Olá, Lourdes! Gostaria de encomendar guardanapos com bico de crochê.',
+    'Tapete'           : 'Olá, Lourdes! Gostaria de encomendar um tapete de crochê.',
+    'Bico de toalha'   : 'Olá, Lourdes! Gostaria de encomendar bicos de crochê para toalhas.'
   };
   document.querySelectorAll('.card').forEach(function(card){
-    var name = card.querySelector('.card-img').getAttribute('data-ph');
+    var name = card.getAttribute('data-product') || card.querySelector('.card-img').getAttribute('data-ph');
     card.style.cursor = 'pointer';
     card.setAttribute('role','button');
     card.setAttribute('tabindex','0');
