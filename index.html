@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lourdes Palacio Artesanatos — Crochê feito à mão em Apucarana, PR</title>
+<meta name="description" content="Peças de crochê artesanais: caminhos de mesa, roupinhas de bebê, guardanapos, tapetes e bicos para toalhas. Feitas à mão, com carinho e tradição, em Apucarana, PR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #F3ECE3;
+    --bg-soft:   #EDE3D6;
+    --ink:       #5A3A1E;
+    --ink-soft:  #7A5A3C;
+    --accent:    #D58C9A;
+    --accent-dk: #B96E7E;
+    --white:     #FDFAF5;
+    --stitch:    rgba(90,58,30,.35);
+    --radius:    18px;
+    --shadow:    0 6px 24px rgba(90,58,30,.12);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito', 'Segoe UI', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', Georgia, serif; line-height:1.2; }
+
+  img{ max-width:100%; display:block; }
+
+  .container{ width:min(1100px, 92%); margin:0 auto; }
+
+  /* ---------- decór de crochê: fileira de pontos ---------- */
+  .stitch-row{
+    height:14px;
+    background-image:
+      radial-gradient(circle at 8px 7px, var(--stitch) 2.2px, transparent 2.6px);
+    background-size:22px 14px;
+    opacity:.55;
+  }
+
+  /* ---------- header / hero ---------- */
+  header{
+    padding:20px 0 0;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:12px; padding-bottom:18px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
+    color:var(--ink); text-decoration:none;
+  }
+  .logo svg{ width:34px; height:34px; }
+  .nav-links{ display:flex; gap:22px; flex-wrap:wrap; }
+  .nav-links a{
+    color:var(--ink-soft); text-decoration:none; font-weight:600; font-size:.95rem;
+    border-bottom:2px dashed transparent; padding-bottom:2px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--accent-dk); border-bottom-color:var(--accent); }
+
+  .hero{
+    text-align:center;
+    padding:44px 0 56px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    font-size:.85rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-dk);
+    background:var(--white);
+    border:1.5px dashed var(--accent);
+    border-radius:999px;
+    padding:6px 18px;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(2rem, 6vw, 3.4rem);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--accent-dk); }
+  .hero p{
+    max-width:560px; margin:0 auto 30px;
+    color:var(--ink-soft); font-size:1.05rem;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--accent); color:var(--white);
+    font-weight:700; font-size:1rem; font-family:'Nunito', sans-serif;
+    border:none; border-radius:999px;
+    padding:14px 28px;
+    cursor:pointer; text-decoration:none;
+    box-shadow:0 4px 14px rgba(213,140,154,.45);
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{ background:var(--accent-dk); transform:translateY(-2px); box-shadow:0 8px 20px rgba(213,140,154,.5); }
+  .btn:active{ transform:translateY(0); }
+  .btn:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+  .btn svg{ width:20px; height:20px; flex:none; }
+
+  .btn-outline{
+    background:transparent; color:var(--ink);
+    border:2px dashed var(--ink-soft); box-shadow:none;
+  }
+  .btn-outline:hover{ background:var(--white); color:var(--ink); border-color:var(--accent); box-shadow:none; }
+
+  .hero-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- seções ---------- */
+  section{ padding:56px 0; }
+  .section-title{
+    text-align:center; margin-bottom:8px;
+    font-size:clamp(1.6rem, 4vw, 2.2rem);
+  }
+  .section-sub{
+    text-align:center; color:var(--ink-soft);
+    max-width:520px; margin:0 auto 40px;
+  }
+
+  /* sobre */
+  .about-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:36px clamp(22px, 5vw, 48px);
+    max-width:760px; margin:0 auto;
+    position:relative;
+    border:1.5px dashed var(--accent);
+  }
+  .about-card p + p{ margin-top:14px; }
+  .about-card p{ color:var(--ink-soft); }
+  .about-card strong{ color:var(--ink); }
+
+  /* trabalhos */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:24px;
+  }
+  .card{
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1.5px dashed rgba(213,140,154,.5);
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(90,58,30,.16); }
+  .card-img{
+    aspect-ratio:4/3;
+    background:var(--bg-soft);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .card-img svg{ width:64px; height:64px; opacity:.5; }
+  .card-img img{ width:100%; height:100%; object-fit:cover; }
+  .card-body{ padding:20px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card-body h3{ font-size:1.2rem; }
+  .card-body p{ color:var(--ink-soft); font-size:.95rem; flex:1; }
+  .card-tag{
+    align-self:flex-start;
+    font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent-dk);
+    background:rgba(213,140,154,.14);
+    border-radius:999px; padding:4px 12px;
+  }
+
+  /* como pedir */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:22px;
+    max-width:900px; margin:0 auto;
+  }
+  .step{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    border-top:4px solid var(--accent);
+  }
+  .step .num{
+    font-family:'Fraunces', serif; font-size:2rem; font-weight:700;
+    color:var(--accent-dk);
+    width:56px; height:56px; margin:0 auto 14px;
+    border:2px dashed var(--accent);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step h3{ font-size:1.1rem; margin-bottom:8px; }
+  .step p{ color:var(--ink-soft); font-size:.93rem; }
+  .order-cta{ text-align:center; margin-top:36px; }
+
+  /* footer */
+  footer{
+    background:var(--ink);
+    color:#F3ECE3;
+    padding:44px 0 110px; /* espaço para o botão flutuante */
+    text-align:center;
+  }
+  footer .stitch-row{ opacity:.3; margin-bottom:28px; }
+  footer .logo{ color:#F3ECE3; justify-content:center; margin-bottom:10px; font-size:1.25rem; }
+  footer .city{ opacity:.85; margin-bottom:22px; }
+  .socials{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .socials a{
+    display:inline-flex; align-items:center; gap:8px;
+    color:#F3ECE3; text-decoration:none; font-weight:600; font-size:.95rem;
+    border:1.5px dashed rgba(243,236,227,.5);
+    border-radius:999px; padding:9px 20px;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .socials a:hover{ background:rgba(213,140,154,.25); border-color:var(--accent); }
+  .socials svg{ width:18px; height:18px; }
+  footer .copy{ margin-top:26px; font-size:.82rem; opacity:.6; }
+
+  /* ---------- botão WhatsApp flutuante (sempre visível) ---------- */
+  .wa-float{
+    position:fixed;
+    right:18px;
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:100;
+    display:flex; align-items:center; gap:10px;
+    background:var(--accent); color:var(--white);
+    font-weight:700; font-family:'Nunito', sans-serif; font-size:.95rem;
+    text-decoration:none;
+    border-radius:999px;
+    padding:14px 22px 14px 16px;
+    box-shadow:0 6px 22px rgba(90,58,30,.35);
+    transition:transform .15s ease, background .2s ease;
+    animation:wa-pulse 2.6s ease-in-out infinite;
+  }
+  .wa-float:hover{ background:var(--accent-dk); transform:scale(1.05); }
+  .wa-float:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+  .wa-float svg{ width:26px; height:26px; flex:none; }
+  @keyframes wa-pulse{
+    0%,100%{ box-shadow:0 6px 22px rgba(90,58,30,.35); }
+    50%{ box-shadow:0 6px 22px rgba(213,140,154,.65); }
+  }
+
+  /* revelação suave ao rolar */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.visible{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .wa-float{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width:600px){
+    body{ font-size:16px; }
+    .nav{ justify-content:center; text-align:center; }
+    .nav-links{ justify-content:center; gap:16px; }
+    .hero{ padding:32px 0 44px; }
+    section{ padding:44px 0; }
+    .wa-float span{ display:none; } /* só o ícone no celular */
+    .wa-float{ padding:16px; }
+    footer{ padding-bottom:100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER / HERO ================= -->
+<header>
+  <div class="container">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="logo" href="#inicio">
+        <!-- agulha de crochê -->
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M8 32 C8 32 20 18 30 8" stroke="#5A3A1E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M30 8 c3-3 7-1 6 3 c-1 3-5 4-7 1" stroke="#D58C9A" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="11" cy="29" r="2" fill="#D58C9A"/>
+        </svg>
+        Lourdes Palacio
+      </a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#trabalhos">Meus Trabalhos</a>
+        <a href="#como-pedir">Como Pedir</a>
+      </div>
+    </nav>
+
+    <div class="stitch-row" aria-hidden="true"></div>
+
+    <div class="hero" id="inicio">
+      <span class="eyebrow">Crochê artesanal · Apucarana, PR</span>
+      <h1>Peças feitas à mão,<br>com <em>carinho e tradição</em> 🪡✨</h1>
+      <p>Cada ponto é pensado para encantar. Caminhos de mesa, roupinhas de bebê, tapetes e muito mais — crochê de verdade, direto do coração para a sua casa.</p>
+      <div class="hero-actions">
+        <a class="btn wa-link" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+          Pedir pelo WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#trabalhos">Ver meus trabalhos</a>
+      </div>
+    </div>
+    <div class="stitch-row" aria-hidden="true"></div>
+  </div>
+</header>
+
+<!-- ================= SOBRE ================= -->
+<section id="sobre">
+  <div class="container">
+    <h2 class="section-title reveal">Sobre o meu trabalho</h2>
+    <p class="section-sub reveal">O artesanato que atravessa gerações.</p>
+    <div class="about-card reveal">
+      <p>Olá! Sou a <strong>Lourdes</strong>, de Apucarana, no Paraná, e há anos transformo linhas e agulhas em peças cheias de história. O crochê é mais do que uma arte: é memória, paciência e amor em cada laçada.</p>
+      <p>Trabalho <strong>sob encomenda</strong>, escolhendo com cuidado cada fio e cada cor para que a peça fique exatamente do jeito que você sonhou. Nada de produção em série — aqui, cada detalhe é feito à mão, ponto por ponto, do jeitinho que a tradição manda. 🧶</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEUS TRABALHOS ================= -->
+<section id="trabalhos">
+  <div class="container">
+    <h2 class="section-title reveal">Meus Trabalhos</h2>
+    <p class="section-sub reveal">Clique em uma peça para pedir a sua pelo WhatsApp — cores e tamanhos sob encomenda.</p>
+
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="card-img" data-ph="Caminho de mesa">
+          <!-- substitua por: <img src="fotos/caminho-de-mesa.jpg" alt="Caminho de mesa de crochê"> -->
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="26" r="12" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M14 48h36" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M18 54h28" stroke="#D58C9A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sob encomenda</span>
+          <h3>Caminhos de Mesa</h3>
+          <p>Elegância para o seu jantar. Modelos clássicos e modernos, no tamanho e nas cores da sua mesa.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img" data-ph="Roupinha de bebê">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="22" r="10" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M20 40c4-6 20-6 24 0l4 12H16l4-12z" stroke="#D58C9A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sob encomenda</span>
+          <h3>Roupinhas de Bebê</h3>
+          <p>Macacões, casaquinhos, mantas e sapatinhos feitos com fio macio e antialérgico, pensados para o aconchego do seu bebê.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img" data-ph="Guardanapo">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="18" y="12" width="28" height="40" rx="2" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M24 20h16M24 28h16M24 36h10" stroke="#D58C9A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sob encomenda</span>
+          <h3>Guardanapos</h3>
+          <p>Toque delicado para o dia a dia ou ocasiões especiais, com bordas trabalhadas que valorizam qualquer mesa posta.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img" data-ph="Tapete">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="32" rx="22" ry="14" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4"/>
+            <ellipse cx="32" cy="32" rx="12" ry="7" stroke="#D58C9A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sob encomenda</span>
+          <h3>Tapetes</h3>
+          <p>Resistentes e cheios de charme para banheiro, cozinha ou quarto. Medidas e combinações de cores à sua escolha.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img" data-ph="Bico de toalha">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M12 20h40v10c-5 6-10-6-15 0s-10-6-15 0-10-6-10 0V20z" stroke="#5A3A1E" stroke-width="2" stroke-dasharray="4 4" transform="translate(0,6)"/>
+            <path d="M12 44h40" stroke="#D58C9A" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sob encomenda</span>
+          <h3>Bicos para Toalhas</h3>
+          <p>Acabamento artesanal que transforma qualquer toalha em uma peça especial — ótima opção de presente.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO PEDIR ================= -->
+<section id="como-pedir">
+  <div class="container">
+    <h2 class="section-title reveal">Como Pedir</h2>
+    <p class="section-sub reveal">É simples: tudo acontece pelo WhatsApp, com atendimento próximo e personalizado.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Escolha a peça</h3>
+        <p>Navegue pelos trabalhos e escolha a peça que mais combina com você — ou mande uma inspiração.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>Chame no WhatsApp</h3>
+        <p>Me conte cores, tamanho e quantidade. Juntas, definimos cada detalhe da sua encomenda.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>Receba com carinho</h3>
+        <p>Sua peça é feita à mão com prazo combinado. Retire em Apucarana ou combine a entrega.</p>
+      </div>
+    </div>
+
+    <div class="order-cta reveal">
+      <a class="btn wa-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+        Fazer meu pedido agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="stitch-row" aria-hidden="true"></div>
+  <div class="container">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M8 32 C8 32 20 18 30 8" stroke="#F3ECE3" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M30 8 c3-3 7-1 6 3 c-1 3-5 4-7 1" stroke="#D58C9A" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="11" cy="29" r="2" fill="#D58C9A"/>
+      </svg>
+      Lourdes Palacio Artesanatos
+    </a>
+    <p class="city">Apucarana, Paraná</p>
+    <div class="socials">
+      <a href="https://instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
+        Instagram
+      </a>
+      <a class="wa-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <p class="copy">© <span id="year"></span> Lourdes Palacio Artesanatos · Feito à mão, ponto por ponto.</p>
+  </div>
+</footer>
+
+<!-- ================= BOTÃO WHATSAPP FLUTUANTE ================= -->
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+  <span>Falar no WhatsApp</span>
+</a>
+
+<script>
+  /* ===== CONFIGURAÇÃO =====
+     Substitua YOUR_NUMBER_HERE pelo número com código do país e DDD,
+     somente dígitos. Ex.: 5543999998888                       */
+  var WHATSAPP_NUMBER = 'YOUR_NUMBER_HERE';
+
+  function waUrl(message){
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+  }
+  var DEFAULT_MSG = 'Olá, Lourdes! Vi seu site e quero fazer um pedido. 🪡';
+
+  document.querySelectorAll('.wa-link').forEach(function(a){
+    a.href = waUrl(DEFAULT_MSG);
+  });
+
+  /* Cada card de produto abre o WhatsApp com mensagem personalizada */
+  var products = {
+    'Caminho de mesa'  : 'Olá, Lourdes! Gostaria de encomendar um caminho de mesa de crochê. 🪡',
+    'Roupinha de bebê' : 'Olá, Lourdes! Gostaria de encomendar roupinhas de bebê de crochê. 🧶',
+    'Guardanapo'       : 'Olá, Lourdes! Gostaria de encomendar guardanapos com bico de crochê. ✨',
+    'Tapete'           : 'Olá, Lourdes! Gostaria de encomendar um tapete de crochê. 🏡',
+    'Bico de toalha'   : 'Olá, Lourdes! Gostaria de encomendar bicos de crochê para toalhas. 🌸'
+  };
+  document.querySelectorAll('.card').forEach(function(card){
+    var name = card.querySelector('.card-img').getAttribute('data-ph');
+    card.style.cursor = 'pointer';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label','Pedir ' + name + ' pelo WhatsApp');
+    function open(){ window.open(waUrl(products[name] || DEFAULT_MSG), '_blank', 'noopener'); }
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+
+  /* Ano no rodapé */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Revelação suave ao rolar */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold:.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
